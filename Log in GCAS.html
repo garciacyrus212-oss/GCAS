@@ -1,0 +1,163 @@
+<!DOCTYPE HTML>
+<html>
+  <head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+      .login-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        background: linear-gradient(135deg, #00b4ff, #0066ff);
+        color: white;
+        text-decoration: none;
+        padding: 12px 24px;
+        border-radius: 50px;
+        font-size: 18px;
+        font-family: Arial, sans-serif;
+        font-weight: bold;
+        transition: 0.3s;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+      }
+
+      .login-btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.35);
+        background: linear-gradient(135deg, #0099ff, #0055dd);
+      }
+
+      .login-btn span {
+        font-size: 22px;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: url("Background.jpeg") no-repeat center center;
+        background-size: cover;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+      }
+
+      .login-box {
+        width: 900px;
+        padding: 100px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.15);
+        backdrop-filter: blur(15px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        text-align: center;
+      }
+
+      .logo {
+        width: 300px;
+        margin-bottom: 15px;
+      }
+
+      .login-box h2 {
+        color: white;
+        margin-bottom: 25px;
+      }
+
+      .login-box input {
+        width: 100%;
+        padding: 12px;
+        margin: 12px 0;
+        box-sizing: border-box;
+        border: none;
+        border-radius: 10px;
+        outline: none;
+        font-size: 16px;
+      }
+
+      .login-box button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        box-sizing: border-box;
+        border: none;
+        border-radius: 10px;
+        background: #00a651;
+        color: white;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .input-box {
+        margin: 15px 0;
+      }
+
+      .input-box input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #0a8f4b;
+        border-radius: 12px;
+        font-size: 18px;
+        background: #fff;
+      }
+
+      .login-box button:hover {
+        background: #008a43;
+      }
+
+      .login-title {
+        position: relative;
+        text-align: center;
+        font-size: 28px;
+        font-weight: bold;
+        color: black;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .login-title::before,
+      .login-title::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        width: 70px;
+        height: 3px;
+      }
+
+      .login-title::before {
+        left: 0;
+      }
+
+      .login-title::after {
+        right: 0;
+      }
+      
+      .login-title i {
+        margin-right: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-box">
+      <img src="Logo.png" class="logo">
+      
+      <!-- Pinalitan ang emoji ng Font Awesome graduation cap icon -->
+      <h1 class="login-title"><i class="fa-solid fa-graduation-cap"></i> Student Login</h1>
+      
+      <form action="Home.html">
+        <div class="input-box">
+          <input type="text" placeholder="Student Name" required>
+        </div>
+        <div class="input-box">
+          <input type="text" placeholder="LRN" required>
+        </div>
+        <div class="input-box">
+          <input type="password" placeholder="Password" required>
+        </div>
+        <button type="submit">LOG IN</button>
+      </form>
+    </div>
+  </body>
+</html>
+
