@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <meta content="#075b35" name="theme-color"/>
+  <title>
+   GCAS | Admin Dashboard
+  </title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/>
+  <style>
+   :root {
+    --green:#087a45;
+    --deep:#06452b;
+    --deep2:#073b27;
+    --mint:#e8f6ed;
+    --pale:#f3faf5;
+    --ink:#173326;
+    --muted:#708078;
+    --line:#e4eee7;
+    --white:#fff;
+    --shadow:0 8px 24px rgba(17,70,43,.07)
+}
+* {
+    box-sizing:border-box
+}
+body {
+    margin:0;
+    background:#f5f9f6;
+    color:var(--ink);
+    font-family:Inter,"Segoe UI",Arial,sans-serif
+}
+button,input,select,textarea {
+    font:inherit
+}
+button {
+    cursor:pointer
+}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible {
+    outline:3px solid #9ad7b2;
+    outline-offset:2px
+}
+.sidebar {
+    position:fixed;
+    inset:0 auto 0 0;
+    width:258px;
+    padding:22px 16px;
+    background:linear-gradient(160deg,#075b35,#063d29);
+    color:#fff;
+    z-index:20;
+    display:flex;
+    flex-direction:column;
+    overflow-y:auto;
+    transition:transform .25s
+}
+.brand {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:8px 8px 24px;
+    border-bottom:1px solid #ffffff30
+}
+.crest {
+    width:54px;
+    height:54px;
+    border-radius:50%;
+    background:#fff;
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    font-size:25px;
+    border:3px solid #d7bd65;
+    overflow:hidden;
+    flex-shrink:0
+}
+.crest img {
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    display:block
+}
+.brand b {
+    display:block;
+    font-size:26px;
+    letter-spacing:1px
+}
+.brand small {
+    font-size:12px;
+    color:#d7eadf
+}
+.nav-label {
+    margin:25px 10px 9px;
+    color:#b7d6c3;
+    font-size:10px;
+    font-weight:800;
+    letter-spacing:1.4px;
+    text-transform:uppercase
+}
+.nav {
+    display:grid;
+    gap:5px
+}
+.nav button {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:13px;
+    padding:13px 12px;
+    border:0;
+    border-radius:12px;
+    background:transparent;
+    color:#e8f5ec;
+    text-align:left;
+    font-size:13px;
+    font-weight:600;
+    transition:.2s
+}
+.nav button i {
+    width:20px;
+    text-align:center;
+    font-size:16px
+}
+.nav button:hover,.nav button.active {
+    background:#ffffff20;
+    color:#fff
+}
+.nav button.active {
+    box-shadow:inset 3px 0 #a8e3bd
+}
+.side-bottom {
+    margin-top:auto;
+    padding-top:18px
+}
+.side-note {
+    margin:16px 8px 4px;
+    color:#b9d6c4;
+    font-size:10px;
+    line-height:1.6
+}
+.main {
+    margin-left:258px;
+    min-height:100vh
+}
+.topbar {
+    height:76px;
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:#ffffffed;
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 30px
+}
+.top-left {
+    display:flex;
+    align-items:center;
+    gap:14px
+}
+.menu {
+    display:none;
+    border:0;
+    background:var(--mint);
+    color:var(--green);
+    width:40px;
+    height:40px;
+    border-radius:11px
+}
+.school-title {
+    font-weight:800;
+    font-size:15px
+}
+.school-sub {
+    font-size:11px;
+    color:var(--muted);
+    margin-top:3px
+}
+.top-right {
+    display:flex;
+    align-items:center;
+    gap:12px
+}
+.top-icon {
+    width:38px;
+    height:38px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    background:white;
+    color:var(--green)
+}
+.admin-pill {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:var(--pale);
+    border:1px solid var(--line);
+    border-radius:30px;
+    padding:6px 12px 6px 6px;
+    font-size:12px;
+    font-weight:700
+}
+.avatar {
+    width:34px;
+    height:34px;
+    border-radius:50%;
+    background:#d8efe0;
+    color:var(--green);
+    display:grid;
+    place-items:center
+}
+.content {
+    max-width:1600px;
+    margin:auto;
+    padding:27px 30px 44px
+}
+.page {
+    display:none
+}
+.page.active {
+    display:block
+}
+.welcome {
+    min-height:178px;
+    border-radius:22px;
+    padding:27px 32px;
+    margin-bottom:20px;
+    background:linear-gradient(110deg,#e6f6eb 0%,#f7fcf8 55%,#d5efdf 100%);
+    border:1px solid #d8eee0;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    overflow:hidden;
+    position:relative
+}
+.welcome:after {
+    content:"✿";
+    position:absolute;
+    right:7%;
+    bottom:-70px;
+    font-size:210px;
+    color:#087a4510
+}
+.welcome h1 {
+    font-size:clamp(25px,3vw,36px);
+    margin:0 0 8px;
+    color:var(--deep)
+}
+.welcome p {
+    margin:0;
+    color:#4f6b5a;
+    line-height:1.55;
+    font-size:14px;
+    max-width:540px
+}
+.welcome-art {
+    width:190px;
+    height:130px;
+    border-radius:20px;
+    background:#ffffff80;
+    display:grid;
+    place-items:center;
+    color:#16834d;
+    font-size:72px;
+    flex-shrink:0
+}
+.btn {
+    border:1px solid var(--line);
+    background:#fff;
+    color:#456052;
+    padding:9px 12px;
+    border-radius:10px;
+    font-size:12px;
+    font-weight:700
+}
+.btn:hover {
+    border-color:#82c69c;
+    color:var(--green)
+}
+.btn-primary {
+    background:var(--green);
+    border-color:var(--green);
+    color:#fff
+}
+.btn-primary:hover {
+    background:var(--deep);
+    color:#fff
+}
+.btn-danger {
+    color:#b42318;
+    border-color:#f3d5d2
+}
+.btn-soft {
+    background:var(--mint);
+    color:var(--green);
+    border-color:#d4ecdc
+}
+.section-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    margin:25px 0 13px
+}
+.section-head h2 {
+    font-size:18px;
+    margin:0
+}
+.section-head p {
+    font-size:12px;
+    color:var(--muted);
+    margin:5px 0 0
+}
+.stats {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:14px;
+    margin-bottom:19px
+}
+.stat {
+    background:white;
+    border:1px solid var(--line);
+    border-radius:17px;
+    padding:17px;
+    box-shadow:var(--shadow);
+    min-width:0
+}
+.stat-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    color:var(--muted);
+    font-size:12px;
+    font-weight:600
+}
+.stat-icon {
+    width:42px;
+    height:42px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    background:var(--mint);
+    color:var(--green);
+    font-size:17px
+}
+.stat-num {
+    font-size:30px;
+    font-weight:800;
+    margin-top:11px;
+    color:var(--deep)
+}
+.stat-foot {
+    font-size:11px;
+    color:#668372;
+    margin-top:4px
+}
+.grid-two {
+    display:grid;
+    grid-template-columns:minmax(0,1.4fr) minmax(270px,1fr);
+    gap:17px
+}
+.panel {
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:17px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+    min-width:0
+}
+.panel-head {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+    padding:17px 19px;
+    border-bottom:1px solid var(--line)
+}
+.panel-head h3 {
+    font-size:15px;
+    margin:0
+}
+.panel-head small {
+    font-size:11px;
+    color:var(--muted)
+}
+.panel-body {
+    padding:17px 19px
+}
+.chart {
+    height:205px;
+    display:flex;
+    align-items:end;
+    gap:clamp(8px,2vw,22px);
+    padding:18px 10px 5px;
+    border-bottom:1px solid var(--line);
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent 39px,#edf4ef 40px)
+}
+.bar-wrap {
+    height:100%;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    justify-content:end;
+    align-items:center;
+    gap:8px;
+    min-width:0
+}
+.bar {
+    width:min(36px,75%);
+    border-radius:9px 9px 3px 3px;
+    background:linear-gradient(#54b77b,#087a45);
+    min-height:5px
+}
+.bar-label {
+    font-size:10px;
+    color:var(--muted)
+}
+.activity-list {
+    display:grid;
+    gap:16px
+}
+.activity {
+    display:flex;
+    gap:11px;
+    align-items:flex-start
+}
+.activity-icon {
+    width:34px;
+    height:34px;
+    border-radius:11px;
+    background:var(--mint);
+    color:var(--green);
+    display:grid;
+    place-items:center;
+    flex-shrink:0
+}
+.activity b {
+    display:block;
+    font-size:12px;
+    margin:2px 0 4px
+}
+.activity small {
+    font-size:11px;
+    color:var(--muted)
+}
+.table-wrap {
+    overflow-x:auto
+}
+table {
+    width:100%;
+    border-collapse:collapse;
+    min-width:680px
+}
+th,td {
+    text-align:left;
+    padding:13px 14px;
+    border-bottom:1px solid #edf3ee;
+    font-size:12px;
+    white-space:nowrap
+}
+th {
+    background:#f0f8f2;
+    color:#52705e;
+    font-size:10px;
+    text-transform:uppercase;
+    letter-spacing:.6px
+}
+tbody tr:hover {
+    background:#fbfefc
+}
+.status {
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:30px;
+    font-size:10px;
+    font-weight:800
+}
+.pending {
+    background:#fff4d6;
+    color:#926000
+}
+.approved,.active-status {
+    background:#e3f5e9;
+    color:#08713e
+}
+.rejected,.inactive {
+    background:#fdebea;
+    color:#b42318
+}
+.reviewed {
+    background:#edf1ef;
+    color:#5c6b62
+}
+.empty {
+    padding:30px 18px;
+    text-align:center;
+    color:var(--muted);
+    font-size:13px
+}
+.empty i {
+    display:block;
+    font-size:26px;
+    color:#9ac9aa;
+    margin-bottom:10px
+}
+.toolbar {
+    display:flex;
+    gap:9px;
+    align-items:center;
+    flex-wrap:wrap
+}
+.search {
+    min-height:38px;
+    min-width:190px;
+    padding:9px 12px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    background:#fff;
+    font-size:12px
+}
+.field-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:12px
+}
+.field {
+    display:grid;
+    gap:6px
+}
+.field.full {
+    grid-column:1/-1
+}
+.field label {
+    font-size:11px;
+    color:#52695b;
+    font-weight:700
+}
+.field input,.field select,.field textarea {
+    width:100%;
+    border:1px solid #dce9df;
+    border-radius:10px;
+    padding:11px 12px;
+    background:#fff;
+    color:var(--ink);
+    font-size:13px
+}
+.field textarea {
+    min-height:100px;
+    resize:vertical
+}
+.form-actions {
+    display:flex;
+    justify-content:flex-end;
+    gap:8px;
+    margin-top:14px
+}
+.announcement-card,.message-card,.review-card {
+    padding:16px;
+    border:1px solid var(--line);
+    border-radius:13px;
+    margin-bottom:10px;
+    background:#fff
+}
+.announcement-card h4 {
+    margin:0 0 7px;
+    font-size:14px
+}
+.announcement-card p,.message-card p,.review-card p {
+    font-size:12px;
+    color:#617268;
+    line-height:1.55;
+    margin:0 0 10px;
+    white-space:pre-wrap
+}
+.card-meta {
+    font-size:10px;
+    color:#829188;
+    margin-bottom:9px
+}
+.message-top,.review-top {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    align-items:center;
+    margin-bottom:8px
+}
+.message-top b,.review-top b {
+    font-size:13px
+}
+.reply {
+    border-left:3px solid #a5d7b5;
+    padding:8px 11px;
+    background:#f4faf6;
+    border-radius:0 8px 8px 0;
+    font-size:11px;
+    margin:10px 0
+}
+.overlay {
+    display:none
+}
+@media(max-width:1100px) {
+    .stats {
+        grid-template-columns:repeat(2,minmax(0,1fr))
+    }
+    .grid-two {
+        grid-template-columns:1fr
+    }
+    .welcome-art {
+        width:145px
+    }
+}
+@media(max-width:720px) {
+    .sidebar {
+        transform:translateX(-105%);
+        box-shadow:12px 0 35px #002b1830
+    }
+    .sidebar.open {
+        transform:translateX(0)
+    }
+    .overlay.show {
+        display:block;
+        position:fixed;
+        inset:0;
+        background:#071e14a8;
+        z-index:15
+    }
+    .main {
+        margin-left:0
+    }
+    .topbar {
+        height:66px;
+        padding:0 13px
+    }
+    .menu {
+        display:grid;
+        place-items:center
+    }
+    .school-title {
+        font-size:12px
+    }
+    .school-sub {
+        font-size:10px
+    }
+    .admin-name {
+        display:none
+    }
+    .content {
+        padding:17px 13px 35px
+    }
+    .welcome {
+        padding:22px 19px;
+        min-height:150px
+    }
+    .welcome-art {
+        width:75px;
+        height:75px;
+        font-size:38px
+    }
+    .welcome h1 {
+        font-size:25px
+    }
+    .welcome p {
+        font-size:12px
+    }
+    .stats {
+        gap:9px
+    }
+    .stat {
+        padding:13px;
+        border-radius:14px
+    }
+    .stat-num {
+        font-size:25px
+    }
+    .stat-top {
+        font-size:10px
+    }
+    .stat-icon {
+        width:34px;
+        height:34px
+    }
+    .section-head {
+        align-items:flex-start
+    }
+    .section-head h2 {
+        font-size:16px
+    }
+    .panel-head {
+        padding:14px
+    }
+    .panel-body {
+        padding:14px
+    }
+    .field-grid {
+        grid-template-columns:1fr
+    }
+    .field.full {
+        grid-column:auto
+    }
+    .search {
+        min-width:0;
+        flex:1;
+        width:100%
+    }
+    .toolbar {
+        width:100%
+    }
+}
+@media(max-width:370px) {
+    .stats {
+        grid-template-columns:1fr
+    }
+    .welcome-art {
+        display:none
+    }
+}
+  </style>
+ </head>
+ <body>
+  <aside class="sidebar" id="sidebar">
+   <div class="brand">
+    <div class="crest">
+     <img alt="GCAS Logo" src="logo.png"/>
+    </div>
+    <div>
+     <b>
+      GCAS
+     </b>
+     <small>
+      Admin Panel
+     </small>
+    </div>
+   </div>
+   <div class="nav-label">
+    Main menu
+   </div>
+   <nav class="nav" id="navigation">
+    <button class="active" data-page="dashboard">
+     <i class="fa-solid fa-house">
+     </i>
+     Dashboard
+    </button>
+    <button data-page="appointments">
+     <i class="fa-regular fa-calendar-check">
+     </i>
+     Manage Appointments
+    </button>
+    <button data-page="announcements">
+     <i class="fa-solid fa-bullhorn">
+     </i>
+     Manage Announcements
+    </button>
+    <button data-page="reviews">
+     <i class="fa-solid fa-star">
+     </i>
+     Manage Reviews
+    </button>
+    <button data-page="messages">
+     <i class="fa-regular fa-envelope">
+     </i>
+     Manage Messages
+    </button>
+    <button data-page="users">
+     <i class="fa-solid fa-users">
+     </i>
+     Manage Users
+    </button>
+    <button data-page="settings">
+     <i class="fa-solid fa-gear">
+     </i>
+     Settings
+    </button>
+   </nav>
+   <div class="side-bottom">
+    <div class="nav-label">
+     Account
+    </div>
+    <nav class="nav">
+     <button id="logout">
+      <i class="fa-solid fa-right-from-bracket">
+      </i>
+      Log Out
+     </button>
+    </nav>
+    <div class="side-note">
+     Guidance Counseling Appointment System
+     <br/>
+     Sto. Ni&ntilde;o National High School
+    </div>
+   </div>
+  </aside>
+  <div class="overlay" id="overlay">
+  </div>
+  <main class="main">
+   <header class="topbar">
+    <div class="top-left">
+     <button aria-label="Open menu" class="menu" id="menu">
+      <i class="fa-solid fa-bars">
+      </i>
+     </button>
+     <div>
+      <div class="school-title">
+       Sto. Ni&ntilde;o National High School
+      </div>
+      <div class="school-sub">
+       Guidance Counseling Appointment System (GCAS)
+      </div>
+     </div>
+    </div>
+    <div class="top-right">
+     <button class="top-icon" onclick="showPage('messages')" title="Notifications">
+      <i class="fa-regular fa-bell">
+      </i>
+     </button>
+     <div class="admin-pill">
+      <span class="avatar">
+       <i class="fa-solid fa-user">
+       </i>
+      </span>
+      <span class="admin-name">
+       Administrator
+      </span>
+     </div>
+    </div>
+   </header>
+   <div class="content">
+    <section class="page active" id="dashboard">
+     <div class="welcome">
+      <div>
+       <h1>
+        Welcome back, Admin!
+       </h1>
+       <p>
+        Manage the GCAS system efficiently and help our students on their journey. Your dashboard gives you a clear overview of appointments, messages, reviews, and announcements.
+       </p>
+      </div>
+      <div class="welcome-art">
+       <i class="fa-solid fa-seedling">
+       </i>
+      </div>
+     </div>
+     <div class="stats">
+      <article class="stat">
+       <div class="stat-top">
+        Total Appointments
+        <span class="stat-icon">
+         <i class="fa-regular fa-calendar-check">
+         </i>
+        </span>
+       </div>
+       <div class="stat-num" id="statAppointments">
+        0
+       </div>
+       <div class="stat-foot">
+        All appointment requests
+       </div>
+      </article>
+      <article class="stat">
+       <div class="stat-top">
+        New Messages
+        <span class="stat-icon">
+         <i class="fa-regular fa-envelope">
+         </i>
+        </span>
+       </div>
+       <div class="stat-num" id="statMessages">
+        0
+       </div>
+       <div class="stat-foot">
+        Messages awaiting a reply
+       </div>
+      </article>
+      <article class="stat">
+       <div class="stat-top">
+        Total Reviews
+        <span class="stat-icon">
+         <i class="fa-solid fa-star">
+         </i>
+        </span>
+       </div>
+       <div class="stat-num" id="statReviews">
+        0
+       </div>
+       <div class="stat-foot">
+        Student feedback received
+       </div>
+      </article>
+      <article class="stat">
+       <div class="stat-top">
+        Announcements
+        <span class="stat-icon">
+         <i class="fa-solid fa-bullhorn">
+         </i>
+        </span>
+       </div>
+       <div class="stat-num" id="statAnnouncements">
+        0
+       </div>
+       <div class="stat-foot">
+        Published announcements
+       </div>
+      </article>
+     </div>
+     <div class="grid-two">
+      <section class="panel">
+       <div class="panel-head">
+        <div>
+         <h3>
+          <i class="fa-solid fa-chart-column" style="color:var(--green);margin-right:7px">
+          </i>
+          Appointment Statistics
+         </h3>
+         <small>
+          Requests by month based on this browser's saved records
+         </small>
+        </div>
+       </div>
+       <div class="panel-body">
+        <div class="chart" id="chart">
+        </div>
+       </div>
+      </section>
+      <section class="panel">
+       <div class="panel-head">
+        <div>
+         <h3>
+          <i class="fa-regular fa-clock" style="color:var(--green);margin-right:7px">
+          </i>
+          Recent Activities
+         </h3>
+         <small>
+          Latest admin-side updates
+         </small>
+        </div>
+        <button class="btn" onclick="showPage('appointments')">
+         View appointments
+        </button>
+       </div>
+       <div class="panel-body">
+        <div class="activity-list" id="activityList">
+         <div class="empty">
+          <i class="fa-regular fa-folder-open">
+          </i>
+          No activities yet.
+         </div>
+        </div>
+       </div>
+      </section>
+     </div>
+     <div class="section-head">
+      <div>
+       <h2>
+        Latest Appointments
+       </h2>
+       <p>
+        Review the most recent student appointment requests.
+       </p>
+      </div>
+      <button class="btn btn-soft" onclick="showPage('appointments')">
+       View all
+       <i class="fa-solid fa-arrow-right">
+       </i>
+      </button>
+     </div>
+     <section class="panel">
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Student Name
+          </th>
+          <th>
+           Date
+          </th>
+          <th>
+           Time
+          </th>
+          <th>
+           Purpose
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Action
+          </th>
+         </tr>
+        </thead>
+        <tbody id="latestAppointments">
+        </tbody>
+       </table>
+      </div>
+      <div class="empty" id="latestEmpty">
+       <i class="fa-regular fa-calendar">
+       </i>
+       No appointment records found yet.
+      </div>
+     </section>
+    </section>
+    <section class="page" id="appointments">
+     <div class="section-head">
+      <div>
+       <h2>
+        Manage Appointments
+       </h2>
+       <p>
+        Approve, reject, edit, and view student appointment requests.
+       </p>
+      </div>
+     </div>
+     <div class="toolbar" style="margin-bottom:13px">
+      <input class="search" id="appointmentSearch" placeholder="Search student or purpose..."/>
+      <select class="search" id="appointmentFilter">
+       <option value="All">
+        All statuses
+       </option>
+       <option>
+        Pending
+       </option>
+       <option>
+        Approved
+       </option>
+       <option>
+        Rejected
+       </option>
+      </select>
+     </div>
+     <section class="panel">
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Student Name
+          </th>
+          <th>
+           Grade &amp; Section
+          </th>
+          <th>
+           Date
+          </th>
+          <th>
+           Time
+          </th>
+          <th>
+           Purpose
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Actions
+          </th>
+         </tr>
+        </thead>
+        <tbody id="appointmentsTable">
+        </tbody>
+       </table>
+      </div>
+      <div class="empty" id="appointmentsEmpty">
+       <i class="fa-regular fa-calendar-check">
+       </i>
+       No appointment requests yet.
+      </div>
+     </section>
+    </section>
+    <section class="page" id="announcements">
+     <div class="section-head">
+      <div>
+       <h2>
+        Manage Announcements
+       </h2>
+       <p>
+        Create, edit, publish, and delete student announcements.
+       </p>
+      </div>
+      <button class="btn btn-primary" id="newAnnouncement">
+       <i class="fa-solid fa-plus">
+       </i>
+       New Announcement
+      </button>
+     </div>
+     <section class="panel" hidden="" id="announcementFormPanel">
+      <div class="panel-head">
+       <h3 id="announcementFormTitle">
+        Create announcement
+       </h3>
+       <button class="btn" id="cancelAnnouncement">
+        Close
+       </button>
+      </div>
+      <div class="panel-body">
+       <form id="announcementForm">
+        <div class="field-grid">
+         <div class="field full">
+          <label for="annTitle">
+           Announcement title
+          </label>
+          <input id="annTitle" maxlength="100" placeholder="Enter announcement title" required=""/>
+         </div>
+         <div class="field full">
+          <label for="annBody">
+           Announcement details
+          </label>
+          <textarea id="annBody" maxlength="2000" placeholder="Write announcement details..." required=""></textarea>
+         </div>
+         <div class="field">
+          <label for="annDate">
+           Display date
+          </label>
+          <input id="annDate" type="date"/>
+         </div>
+         <div class="field">
+          <label for="annStatus">
+           Status
+          </label>
+          <select id="annStatus">
+           <option>
+            Published
+           </option>
+           <option>
+            Draft
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="form-actions">
+         <button class="btn" id="cancelAnnouncement2" type="button">
+          Cancel
+         </button>
+         <button class="btn btn-primary" type="submit">
+          Save Announcement
+         </button>
+        </div>
+       </form>
+      </div>
+     </section>
+     <div id="announcementList" style="margin-top:14px">
+     </div>
+    </section>
+    <section class="page" id="reviews">
+     <div class="section-head">
+      <div>
+       <h2>
+        Manage Reviews
+       </h2>
+       <p>
+        View and manage student feedback. Keep counseling-related information confidential.
+       </p>
+      </div>
+     </div>
+     <div id="reviewList">
+     </div>
+    </section>
+    <section class="page" id="messages">
+     <div class="section-head">
+      <div>
+       <h2>
+        Manage Messages
+       </h2>
+       <p>
+        Read student inquiries and write replies.
+       </p>
+      </div>
+     </div>
+     <div id="messageList">
+     </div>
+    </section>
+    <section class="page" id="users">
+     <div class="section-head">
+      <div>
+       <h2>
+        Manage Users
+       </h2>
+       <p>
+        Student account management. Use a secure database before storing real student information.
+       </p>
+      </div>
+      <button class="btn btn-primary" id="newUser">
+       <i class="fa-solid fa-plus">
+       </i>
+       Add User
+      </button>
+     </div>
+     <section class="panel" hidden="" id="userFormPanel">
+      <div class="panel-head">
+       <h3 id="userFormTitle">
+        Add student account
+       </h3>
+       <button class="btn" id="cancelUser">
+        Close
+       </button>
+      </div>
+      <div class="panel-body">
+       <form id="userForm">
+        <div class="field-grid">
+         <div class="field">
+          <label for="userName">
+           Student name
+          </label>
+          <input id="userName" maxlength="100" required=""/>
+         </div>
+         <div class="field">
+          <label for="userId">
+           Student ID / LRN
+          </label>
+          <input id="userId" maxlength="30" required=""/>
+         </div>
+         <div class="field">
+          <label for="userGrade">
+           Grade level
+          </label>
+          <select id="userGrade">
+           <option>
+            Grade 7
+           </option>
+           <option>
+            Grade 8
+           </option>
+           <option>
+            Grade 9
+           </option>
+           <option>
+            Grade 10
+           </option>
+           <option>
+            Grade 11
+           </option>
+           <option>
+            Grade 12
+           </option>
+          </select>
+         </div>
+         <div class="field">
+          <label for="userSection">
+           Section
+          </label>
+          <input id="userSection" maxlength="60"/>
+         </div>
+         <div class="field">
+          <label for="userStatus">
+           Account status
+          </label>
+          <select id="userStatus">
+           <option>
+            Active
+           </option>
+           <option>
+            Inactive
+           </option>
+          </select>
+         </div>
+        </div>
+        <div class="form-actions">
+         <button class="btn" id="cancelUser2" type="button">
+          Cancel
+         </button>
+         <button class="btn btn-primary" type="submit">
+          Save User
+         </button>
+        </div>
+       </form>
+      </div>
+     </section>
+     <div class="toolbar" style="margin:13px 0">
+      <input class="search" id="userSearch" placeholder="Search student name or ID..."/>
+     </div>
+     <section class="panel">
+      <div class="table-wrap">
+       <table>
+        <thead>
+         <tr>
+          <th>
+           Student Name
+          </th>
+          <th>
+           Student ID / LRN
+          </th>
+          <th>
+           Grade
+          </th>
+          <th>
+           Section
+          </th>
+          <th>
+           Status
+          </th>
+          <th>
+           Action
+          </th>
+         </tr>
+        </thead>
+        <tbody id="usersTable">
+        </tbody>
+       </table>
+      </div>
+      <div class="empty" id="usersEmpty">
+       <i class="fa-solid fa-users">
+       </i>
+       No student accounts added yet.
+      </div>
+     </section>
+    </section>
+    <section class="page" id="settings">
+     <div class="section-head">
+      <div>
+       <h2>
+        Settings
+       </h2>
+       <p>
+        Manage the admin display profile and local dashboard preferences.
+       </p>
+      </div>
+     </div>
+     <section class="panel">
+      <div class="panel-head">
+       <h3>
+        <i class="fa-solid fa-user-gear" style="color:var(--green);margin-right:7px">
+        </i>
+        Admin Profile
+       </h3>
+      </div>
+      <div class="panel-body">
+       <form id="settingsForm">
+        <div class="field-grid">
+         <div class="field">
+          <label for="adminDisplayName">
+           Display name
+          </label>
+          <input id="adminDisplayName" maxlength="80" value="Administrator"/>
+         </div>
+         <div class="field">
+          <label for="adminEmail">
+           Admin email (optional)
+          </label>
+          <input id="adminEmail" placeholder="admin@example.com" type="email"/>
+         </div>
+        </div>
+        <div class="form-actions">
+         <button class="btn btn-primary" type="submit">
+          Save Settings
+         </button>
+        </div>
+       </form>
+      </div>
+     </section>
+     <section class="panel" style="margin-top:15px">
+      <div class="panel-head">
+       <h3>
+        <i class="fa-solid fa-database" style="color:var(--green);margin-right:7px">
+        </i>
+        Local Data
+       </h3>
+      </div>
+      <div class="panel-body">
+       <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-top:0">
+        This prototype stores records in this browser only. It does not securely authenticate administrators or synchronize data between different devices.
+       </p>
+       <button class="btn btn-danger" id="clearData">
+        Clear local browser data
+       </button>
+      </div>
+     </section>
+    </section>
+   </div>
+  </main>
+  <script>
+   const KEYS={appointments:'gcasAppointments',announcements:'gcasAnnouncements',reviews:'gcasReviews',messages:'gcasMessages',users:'gcasUsers',activities:'gcasAdminActivities',settings:'gcasAdminSettings'};
+const $=id=>document.getElementById(id);const read=k=>{try{return JSON.parse(localStorage.getItem(KEYS[k])||'[]')}catch{return []}};const write=(k,v)=>localStorage.setItem(KEYS[k],JSON.stringify(v));const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const dateText=s=>s?new Date(s+'T00:00:00').toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'—';
+function logActivity(text){let a=read('activities');a.unshift({text,at:new Date().toISOString()});write('activities',a.slice(0,12))}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));$('sidebar').classList.remove('open');$('overlay').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});if(id==='dashboard')renderDashboard();if(id==='appointments')renderAppointments();if(id==='announcements')renderAnnouncements();if(id==='reviews')renderReviews();if(id==='messages')renderMessages();if(id==='users')renderUsers();if(id==='settings')loadSettings()}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));$('menu').onclick=()=>{$('sidebar').classList.add('open');$('overlay').classList.add('show')};$('overlay').onclick=()=>{$('sidebar').classList.remove('open');$('overlay').classList.remove('show')};
+function statusTag(s){let c=String(s||'Pending').toLowerCase();return `<span class="status ${c==='approved'?'approved':c==='rejected'?'rejected':c==='active'?'active-status':c==='inactive'?'inactive':c==='draft'?'reviewed':'pending'}">${esc(s||'Pending')}</span>`}
+// Remove known prototype/demo entries left by earlier versions. Real student submissions are kept.
+function removeKnownDemoRecords(){
+ const demoNames=new Set(['juan dela cruz','maria santos','carlos reyes','ana villanueva','sample student a','sample student b','sample student c','sample student d']);
+ const isDemo=x=>{if(!x||typeof x!=='object')return false;const name=String(x.name||x.sender||'').trim().toLowerCase();const id=String(x.studentId||x.lrn||x.id||'').trim().toLowerCase();const combined=Object.values(x).filter(v=>typeof v==='string').join(' ').toLowerCase();return demoNames.has(name)||id.startsWith('demo-')||/sample student|demo entry|fictional sample|sample record|demo-only|prototype preview/.test(combined)||x.isDemo===true||x.demo===true};
+ ['appointments','messages','reviews','announcements','users'].forEach(k=>{const before=read(k),after=before.filter(x=>!isDemo(x));if(after.length!==before.length)write(k,after)});
+ const activities=read('activities').filter(x=>!isDemo(x)&&!/demo|sample|fictional|prototype/i.test(String(x.text||'')));if(activities.length!==read('activities').length)write('activities',activities);
+}
+function renderDashboard(){removeKnownDemoRecords();let a=read('appointments'),m=read('messages'),r=read('reviews'),n=read('announcements');$('statAppointments').textContent=a.length;$('statMessages').textContent=m.filter(x=>!x.reply).length;$('statReviews').textContent=r.length;$('statAnnouncements').textContent=n.filter(x=>x.status!=='Draft').length;
+ const months=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];let counts=Array(7).fill(0);a.forEach(x=>{let d=x.date?new Date(x.date+'T00:00:00'):null;if(d){let idx=d.getMonth()%7;counts[idx]++}});let max=Math.max(1,...counts);$('chart').innerHTML=a.length?counts.map((v,i)=>`<div class="bar-wrap"><div class="bar" style="height:${v?Math.max(4,v/max*82):0}%" title="${v} appointments"></div><span class="bar-label">${months[i]}</span></div>`).join(''):'<div class="empty" style="width:100%;align-self:center"><i class="fa-regular fa-chart-bar"></i>No appointment statistics yet.</div>';
+ let recent=a.slice().sort((x,y)=>(y.createdAt||'').localeCompare(x.createdAt||'')).slice(0,5);$('latestAppointments').innerHTML=recent.map(x=>`<tr><td>${esc(x.name||'—')}</td><td>${dateText(x.date)}</td><td>${esc(x.time||'—')}</td><td>${esc(x.purpose||'—')}</td><td>${statusTag(x.status)}</td><td><button class="btn" onclick="showPage('appointments')">View</button></td></tr>`).join('');$('latestEmpty').hidden=recent.length>0;
+ let acts=read('activities').slice(0,5);$('activityList').innerHTML=acts.length?acts.map(x=>`<div class="activity"><span class="activity-icon"><i class="fa-solid fa-circle-check"></i></span><div><b>${esc(x.text)}</b><small>${new Date(x.at).toLocaleString()}</small></div></div>`).join(''):'<div class="empty"><i class="fa-regular fa-folder-open"></i>No activities yet.</div>'}
+function renderAppointments(){let list=read('appointments'),q=($('appointmentSearch').value||'').toLowerCase(),f=$('appointmentFilter').value;list=list.filter(x=>(`${x.name||''} ${x.purpose||''} ${x.lrn||''}`).toLowerCase().includes(q)&&(f==='All'||(x.status||'Pending')===f));$('appointmentsTable').innerHTML=list.map(x=>`<tr><td>${esc(x.name||'—')}</td><td>${esc(x.grade||'—')} · ${esc(x.section||'—')}</td><td>${dateText(x.date)}</td><td>${esc(x.time||'—')}</td><td>${esc(x.purpose||'—')}</td><td>${statusTag(x.status)}</td><td><button class="btn" onclick="viewAppointment('${x.id}')">View</button> <button class="btn" onclick="editAppointment('${x.id}')">Edit</button> <button class="btn btn-soft" onclick="setAppointmentStatus('${x.id}','Approved')">Approve</button> <button class="btn btn-danger" onclick="setAppointmentStatus('${x.id}','Rejected')">Reject</button></td></tr>`).join('');$('appointmentsEmpty').hidden=list.length>0}
+$('appointmentSearch').addEventListener('input',renderAppointments);$('appointmentFilter').addEventListener('change',renderAppointments);
+function viewAppointment(id){let x=read('appointments').find(a=>a.id===id);if(!x)return;alert(`Appointment details\n\nStudent: ${x.name||'—'}\nLRN/ID: ${x.lrn||'—'}\nGrade & Section: ${(x.grade||'—')} ${x.section||''}\nDate: ${dateText(x.date)}\nTime: ${x.time||'—'}\nPurpose: ${x.purpose||'—'}\nStatus: ${x.status||'Pending'}`)}
+function editAppointment(id){let a=read('appointments'),x=a.find(v=>v.id===id);if(!x)return;let date=prompt('Update appointment date (YYYY-MM-DD):',x.date||'');if(date===null)return;let time=prompt('Update appointment time:',x.time||'');if(time===null)return;x.date=date;x.time=time;a[a.findIndex(v=>v.id===id)]=x;write('appointments',a);logActivity('Edited an appointment for '+(x.name||'a student'));renderAppointments();renderDashboard()}
+function setAppointmentStatus(id,status){let a=read('appointments'),i=a.findIndex(x=>x.id===id);if(i<0)return;a[i].status=status;write('appointments',a);logActivity(status+' appointment for '+(a[i].name||'a student'));renderAppointments();renderDashboard()}
+let editingAnnouncement=null;function openAnnouncement(id=null){editingAnnouncement=id;let x=id?read('announcements').find(a=>a.id===id):null;$('announcementForm').reset();$('annTitle').value=x?.title||'';$('annBody').value=x?.body||'';$('annDate').value=x?.date||new Date().toISOString().slice(0,10);$('annStatus').value=x?.status||'Published';$('announcementFormTitle').textContent=x?'Edit announcement':'Create announcement';$('announcementFormPanel').hidden=false;$('announcementFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('newAnnouncement').onclick=()=>openAnnouncement();$('cancelAnnouncement').onclick=$('cancelAnnouncement2').onclick=()=>$('announcementFormPanel').hidden=true;
+$('announcementForm').onsubmit=e=>{e.preventDefault();let a=read('announcements'),obj={id:editingAnnouncement||crypto.randomUUID(),title:$('annTitle').value.trim(),body:$('annBody').value.trim(),date:$('annDate').value,status:$('annStatus').value,updatedAt:new Date().toISOString()};if(editingAnnouncement){let i=a.findIndex(x=>x.id===editingAnnouncement);if(i>=0)a[i]=obj}else a.unshift(obj);write('announcements',a);logActivity((editingAnnouncement?'Updated':'Created')+' an announcement');$('announcementFormPanel').hidden=true;renderAnnouncements();renderDashboard()};
+function renderAnnouncements(){let a=read('announcements');$('announcementList').innerHTML=a.length?a.map(x=>`<article class="announcement-card"><div class="message-top"><h4>${esc(x.title)}</h4>${statusTag(x.status)}</div><div class="card-meta">${dateText(x.date)} · Updated ${new Date(x.updatedAt||Date.now()).toLocaleDateString()}</div><p>${esc(x.body)}</p><button class="btn" onclick="openAnnouncement('${x.id}')">Edit</button> <button class="btn btn-danger" onclick="deleteAnnouncement('${x.id}')">Delete</button></article>`).join(''):'<section class="panel empty"><i class="fa-solid fa-bullhorn"></i>No announcements yet. Select “New Announcement” to create one.</section>'}
+function deleteAnnouncement(id){if(!confirm('Delete this announcement?'))return;write('announcements',read('announcements').filter(x=>x.id!==id));logActivity('Deleted an announcement');renderAnnouncements();renderDashboard()}
+function renderReviews(){let a=read('reviews');$('reviewList').innerHTML=a.length?a.map(x=>`<article class="review-card"><div class="review-top"><b>${esc(x.name||'Student')}</b><span style="color:#b9851d">${'★'.repeat(Math.max(1,Math.min(5,Number(x.rating)||5)))}</span></div><div class="card-meta">${esc(x.date||'')}</div><p>${esc(x.text||x.message||'No written feedback.')}</p><button class="btn btn-danger" onclick="deleteReview('${x.id}')">Delete</button></article>`).join(''):'<section class="panel empty"><i class="fa-solid fa-star"></i>No student reviews have been received.</section>'}
+function deleteReview(id){if(!confirm('Delete this review from the local list?'))return;write('reviews',read('reviews').filter(x=>x.id!==id));logActivity('Removed a review');renderReviews();renderDashboard()}
+function renderMessages(){let a=read('messages');$('messageList').innerHTML=a.length?a.map(x=>`<article class="message-card"><div class="message-top"><b>${esc(x.name||x.sender||'Student')}</b><span class="card-meta">${esc(x.date||'')}</span></div><p>${esc(x.message||x.body||'')}</p>${x.reply?`<div class="reply"><b>Admin reply:</b> ${esc(x.reply)}</div>`:''}<form onsubmit="replyMessage(event,'${x.id}')"><div class="field"><label>Reply</label><textarea name="reply" rows="2" required placeholder="Write a reply...">${esc(x.reply||'')}</textarea></div><div class="form-actions"><button class="btn btn-primary">${x.reply?'Update Reply':'Send Reply'}</button></div></form></article>`).join(''):'<section class="panel empty"><i class="fa-regular fa-envelope"></i>No student messages yet.</section>'}
+function replyMessage(e,id){e.preventDefault();let a=read('messages'),i=a.findIndex(x=>x.id===id);if(i<0)return;a[i].reply=e.target.elements.reply.value.trim();a[i].repliedAt=new Date().toISOString();write('messages',a);logActivity('Replied to a student message');renderMessages();renderDashboard()}
+let editingUser=null;function openUser(id=null){editingUser=id;let x=id?read('users').find(u=>u.id===id):null;$('userForm').reset();$('userName').value=x?.name||'';$('userId').value=x?.studentId||'';$('userGrade').value=x?.grade||'Grade 7';$('userSection').value=x?.section||'';$('userStatus').value=x?.status||'Active';$('userFormTitle').textContent=x?'Edit student account':'Add student account';$('userFormPanel').hidden=false;$('userFormPanel').scrollIntoView({behavior:'smooth',block:'start'})}
+$('newUser').onclick=()=>openUser();$('cancelUser').onclick=$('cancelUser2').onclick=()=>$('userFormPanel').hidden=true;
+$('userForm').onsubmit=e=>{e.preventDefault();let a=read('users'),obj={id:editingUser||crypto.randomUUID(),name:$('userName').value.trim(),studentId:$('userId').value.trim(),grade:$('userGrade').value,section:$('userSection').value.trim(),status:$('userStatus').value};if(a.some(x=>x.studentId===obj.studentId&&x.id!==obj.id)){alert('That student ID is already listed.');return}if(editingUser){let i=a.findIndex(x=>x.id===editingUser);if(i>=0)a[i]=obj}else a.unshift(obj);write('users',a);logActivity((editingUser?'Updated':'Added')+' a student account');$('userFormPanel').hidden=true;renderUsers()};
+function renderUsers(){let q=($('userSearch').value||'').toLowerCase(),a=read('users').filter(x=>(x.name+' '+x.studentId).toLowerCase().includes(q));$('usersTable').innerHTML=a.map(x=>`<tr><td>${esc(x.name)}</td><td>${esc(x.studentId)}</td><td>${esc(x.grade)}</td><td>${esc(x.section||'—')}</td><td>${statusTag(x.status)}</td><td><button class="btn" onclick="openUser('${x.id}')">Edit</button> <button class="btn btn-danger" onclick="deleteUser('${x.id}')">Delete</button></td></tr>`).join('');$('usersEmpty').hidden=a.length>0}
+$('userSearch').addEventListener('input',renderUsers);function deleteUser(id){if(!confirm('Delete this student account from the local list?'))return;write('users',read('users').filter(x=>x.id!==id));logActivity('Deleted a student account');renderUsers()}
+function loadSettings(){let x={name:'Administrator',email:'',...JSON.parse(localStorage.getItem(KEYS.settings)||'{}')};$('adminDisplayName').value=x.name;$('adminEmail').value=x.email;document.querySelector('.admin-name').textContent=x.name}
+$('settingsForm').onsubmit=e=>{e.preventDefault();let x={name:$('adminDisplayName').value.trim()||'Administrator',email:$('adminEmail').value.trim()};localStorage.setItem(KEYS.settings,JSON.stringify(x));loadSettings();alert('Settings saved in this browser.')};$('clearData').onclick=()=>{if(!confirm('Clear all GCAS records saved in this browser? This cannot be undone.'))return;Object.values(KEYS).forEach(k=>localStorage.removeItem(k));renderDashboard();renderAppointments();renderAnnouncements();renderReviews();renderMessages();renderUsers();alert('Local browser data cleared.')};
+$('logout').onclick=()=>{if(confirm('Return to the student login page?'))location.href='index.html'};
+loadSettings();renderDashboard();
+  </script>
+ </body>
+</html>
